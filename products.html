@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Продукти — FUEL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="logo">⚡ FUEL</div>
+      <nav>
+        <ul>
+          <li><a href="index.html">Головна</a></li>
+          <li><a href="products.html" class="active">Продукти</a></li>
+          <li><a href="contact.html">Контакти</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="container">
+      <div class="section-label light">Каталог</div>
+      <h1 class="page-title">Наші <em>продукти</em></h1>
+      <p>Широкий асортимент спортивного харчування найвищої якості</p>
+    </div>
+  </section>
+
+  <!-- FILTER TABS -->
+  <section class="section-pad">
+    <div class="container">
+      <div class="filter-tabs">
+        <button class="filter-btn active" onclick="filterProducts('all', this)">Всі</button>
+        <button class="filter-btn" onclick="filterProducts('protein', this)">Протеїн</button>
+        <button class="filter-btn" onclick="filterProducts('energy', this)">Енергія</button>
+        <button class="filter-btn" onclick="filterProducts('vitamin', this)">Вітаміни</button>
+        <button class="filter-btn" onclick="filterProducts('amino', this)">Амінокислоти</button>
+      </div>
+
+      <!-- PRODUCTS GRID -->
+      <div class="products-grid" id="productsGrid">
+
+        <div class="product-card" data-cat="protein">
+          <div class="product-img"><span>🥛</span></div>
+          <div class="product-badge">Топ продаж</div>
+          <h3>Whey Protein Gold</h3>
+          <p>Сироватковий протеїн преміум класу. 24г білка на порцію.</p>
+          <div class="product-meta">
+            <span class="product-price">890 ₴</span>
+            <span class="product-weight">900г</span>
+          </div>
+          <div class="product-flavors">
+            <span class="flavor active">Шоколад</span>
+            <span class="flavor">Ваніль</span>
+            <span class="flavor">Полуниця</span>
+          </div>
+          <button class="btn-primary small" onclick="addToCart(this, 'Whey Protein Gold')">До кошика</button>
+        </div>
+
+        <div class="product-card" data-cat="protein">
+          <div class="product-img"><span>🌿</span></div>
+          <h3>Vegan Protein</h3>
+          <p>Рослинний протеїн із гороху та рису. Ідеальний для веганів.</p>
+          <div class="product-meta">
+            <span class="product-price">780 ₴</span>
+            <span class="product-weight">750г</span>
+          </div>
+          <div class="product-flavors">
+            <span class="flavor active">Какао</span>
+            <span class="flavor">Карамель</span>
+          </div>
+          <button class="btn-primary small" onclick="addToCart(this, 'Vegan Protein')">До кошика</button>
+        </div>
+
+        <div class="product-card" data-cat="energy">
+          <div class="product-img"><span>⚡</span></div>
+          <div class="product-badge new">Новинка</div>
+          <h3>Pre-Workout BLAST</h3>
+          <p>Потужний передтренувальний комплекс. Фокус + енергія + пампінг.</p>
+          <div class="product-meta">
+            <span class="product-price">650 ₴</span>
+            <span class="product-weight">300г</span>
+          </div>
+          <div class="product-flavors">
+            <span class="flavor active">Лимон</span>
+            <span class="flavor">Кавун</span>
+          </div>
+          <button class="btn-primary small" onclick="addToCart(this, 'Pre-Workout BLAST')">До кошика</button>
+        </div>
+
+        <div class="product-card" data-cat="energy">
+          <div class="product-img"><span>💎</span></div>
+          <h3>Creatine Monohydrate</h3>
+          <p>Чистий моногідрат креатину. Збільшує силу та витривалість.</p>
+          <div class="product-meta">
+            <span class="product-price">420 ₴</span>
+            <span class="product-weight">500г</span>
+          </div>
+          <div class="product-flavors">
+            <span class="flavor active">Без смаку</span>
+          </div>
+          <button class="btn-primary small" onclick="addToCart(this, 'Creatine Monohydrate')">До кошика</button>
+        </div>
+
+        <div class="product-card" data-cat="vitamin">
+          <div class="product-img"><span>🌞</span></div>
+          <h3>Multi-Sport Vitamin</h3>
+          <p>Комплекс із 23 вітамінів та мінералів спеціально для спортсменів.</p>
+          <div class="product-meta">
+            <span class="product-price">380 ₴</span>
+            <span class="product-weight">60 табл.</span>
+          </div>
+          <div class="product-flavors">
+            <span class="flavor active">Таблетки</span>
+          </div>
+          <button class="btn-primary small" onclick="addToCart(this, 'Multi-Sport Vitamin')">До кошика</button>
+        </div>
+
+        <div class="product-card" data-cat="vitamin">
+          <div class="product-img"><span>🔵</span></div>
+          <h3>Omega-3 Sport</h3>
+          <p>Риб'ячий жир із підвищеним вмістом EPA та DHA для суглобів.</p>
+          <div class="product-meta">
+            <span class="product-price">290 ₴</span>
+            <span class="product-weight">90 капс.</span>
+          </div>
+          <div class="product-flavors">
+            <span class="flavor active">Капсули</span>
+          </div>
+          <button class="btn-primary small" onclick="addToCart(this, 'Omega-3 Sport')">До кошика</button>
+        </div>
+
+        <div class="product-card" data-cat="amino">
+          <div class="product-img"><span>🔴</span></div>
+          <h3>BCAA 2:1:1</h3>
+          <p>Амінокислоти з розгалуженим ланцюгом. Захист м'язів під час тренувань.</p>
+          <div class="product-meta">
+            <span class="product-price">550 ₴</span>
+            <span class="product-weight">400г</span>
+          </div>
+          <div class="product-flavors">
+            <span class="flavor active">Тропік</span>
+            <span class="flavor">Вишня</span>
+            <span class="flavor">Апельсин</span>
+          </div>
+          <button class="btn-primary small" onclick="addToCart(this, 'BCAA 2:1:1')">До кошика</button>
+        </div>
+
+        <div class="product-card" data-cat="amino">
+          <div class="product-img"><span>🟣</span></div>
+          <div class="product-badge">Популярне</div>
+          <h3>Glutamine Pure</h3>
+          <p>L-Глутамін для прискореного відновлення та підтримки імунітету.</p>
+          <div class="product-meta">
+            <span class="product-price">480 ₴</span>
+            <span class="product-weight">300г</span>
+          </div>
+          <div class="product-flavors">
+            <span class="flavor active">Нейтральний</span>
+          </div>
+          <button class="btn-primary small" onclick="addToCart(this, 'Glutamine Pure')">До кошика</button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- NUTRITION FACTS TABLE -->
+  <section class="section-pad dark-bg">
+    <div class="container">
+      <div class="section-label light">Харчова цінність</div>
+      <h2 class="section-title light">Склад <em>Whey Protein Gold</em></h2>
+      <div class="table-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Компонент</th>
+              <th>На 100г</th>
+              <th>На порцію (30г)</th>
+              <th>% від добової норми</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Калорійність</strong></td><td>380 ккал</td><td>114 ккал</td><td>6%</td></tr>
+            <tr><td><strong>Білки</strong></td><td>80 г</td><td>24 г</td><td>48%</td></tr>
+            <tr><td><strong>Вуглеводи</strong></td><td>6 г</td><td>1.8 г</td><td>1%</td></tr>
+            <tr><td><strong>Жири</strong></td><td>4 г</td><td>1.2 г</td><td>2%</td></tr>
+            <tr><td><strong>Цукри</strong></td><td>3 г</td><td>0.9 г</td><td>1%</td></tr>
+            <tr><td><strong>Кальцій</strong></td><td>600 мг</td><td>180 мг</td><td>23%</td></tr>
+            <tr><td><strong>Натрій</strong></td><td>200 мг</td><td>60 мг</td><td>3%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- CART TOAST -->
+  <div class="cart-toast hidden" id="cartToast">
+    ✅ Додано до кошика!
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-col">
+        <div class="logo">⚡ FUEL</div>
+        <p>Спортивне харчування для людей, які прагнуть більшого.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Навігація</h4>
+        <ul>
+          <li><a href="index.html">Головна</a></li>
+          <li><a href="products.html">Продукти</a></li>
+          <li><a href="contact.html">Контакти</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Контакти</h4>
+        <ul>
+          <li>📍 Тернопіль, Україна</li>
+          <li>📞 +38 (098) 123-45-67</li>
+          <li>✉️ info@fuel.ua</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Соцмережі</h4>
+        <div class="social-links">
+          <a href="#" class="social-btn">Instagram</a>
+          <a href="#" class="social-btn">Facebook</a>
+          <a href="#" class="social-btn">YouTube</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 FUEL. Всі права захищені.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
